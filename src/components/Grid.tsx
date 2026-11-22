@@ -6,7 +6,12 @@ import { Icon } from './Icon'
 
 const kindLabels = { empty: 'empty', wall: 'wall', start: 'start', end: 'destination' }
 
-export function Grid({ state, tool, dispatch }: { state: GridState; tool: Tool; dispatch: Dispatch<GridAction> }) {
+export function Grid({ state, tool, dispatch, visited, path }: {
+  state: GridState; tool: Tool; dispatch: Dispatch<GridAction>
+  visited: readonly number[]; path: readonly number[]
+}) {
+  const visitedCells = new Set(visited)
+  const pathCells = new Set(path)
   const [focused, setFocused] = useState(state.start)
   const dragTool = useRef<Tool | null>(null)
   const lastCell = useRef<number | null>(null)
@@ -73,10 +78,11 @@ export function Grid({ state, tool, dispatch }: { state: GridState; tool: Tool; 
           {Array.from({ length: COLUMNS }, (_, column) => {
             const cell = row * COLUMNS + column
             const kind = cellKind(state, cell)
+            const visual = kind === 'empty' ? (pathCells.has(cell) ? 'path' : visitedCells.has(cell) ? 'visited' : 'empty') : kind
             return (
               <div role="gridcell" aria-colindex={column + 1} key={cell}>
-                <button type="button" data-cell={cell} className={`cell cell-${kind}`} tabIndex={focused === cell ? 0 : -1}
-                  aria-label={`Row ${row + 1}, column ${column + 1}, ${kindLabels[kind]}`}
+                <button type="button" data-cell={cell} className={`cell cell-${visual}`} tabIndex={focused === cell ? 0 : -1}
+                  aria-label={`Row ${row + 1}, column ${column + 1}, ${visual === 'visited' || visual === 'path' ? visual : kindLabels[kind]}`}
                   onFocus={() => setFocused(cell)} onKeyDown={(event) => onKey(event, cell)}
                   onClick={(event) => { if (event.detail === 0) edit(cell, tool === 'wall' && state.walls.has(cell) ? 'erase' : tool) }}>
                   {kind === 'start' && <Icon name="start" />}

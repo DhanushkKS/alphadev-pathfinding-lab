@@ -1074,3 +1074,59 @@ kbd {
     scroll-behavior:auto!important
   }
 }
+
+/* M3 playback uses the existing palette and layout. Endpoints retain their icons. */
+.cell-visited {
+  background: #087c91;
+  border-color: #00e5ff;
+  animation: cell-reveal 160ms ease-out;
+}
+.cell-visited:hover {
+  background: #089bb0;
+}
+.cell-path {
+  background: #fbbf24;
+  border-color: #ffdc75;
+  box-shadow: inset 0 0 0 1px #ffe8a3;
+  animation: cell-reveal 160ms ease-out;
+}
+.cell-path:hover {
+  background: #ffd465;
+}
+@keyframes cell-reveal {
+  from { opacity: .5; }
+  to { opacity: 1; }
+}
+.run-button:enabled {
+  background: #00e5ff;
+  color: #062735;
+  border-color: #00e5ff;
+}
+.run-button:enabled:hover {
+  background: #75f2ff;
+  border-color: #75f2ff;
+}
+.availability { color: #94a3b8; }
+.speed-label {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  margin-bottom: 7px;
+}
+.speed-select { margin-bottom: 12px; }
+.playback-section .transport { flex-wrap: wrap; }
+.transport .visualization-reset { flex-basis: 100%; }
+.metric p > .metric-status {
+  font-size: 18px;
+  line-height: 28px;
+  color: #00e5ff;
+}
+.swatch.visited { background: #087c91; border-color: #00e5ff; }
+@media (max-width: 800px) and (min-width: 481px) {
+  .playback-section .speed-label { grid-column: 1; margin-bottom: 0; }
+  .playback-section .speed-select { grid-column: 1 / -1; margin-bottom: 0; }
+  .playback-section .transport { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cell-visited, .cell-path { animation: none; }
+}
