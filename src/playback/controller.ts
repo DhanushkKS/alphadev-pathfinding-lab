@@ -48,9 +48,12 @@ export function createPlaybackController() {
   }
 
   function schedule() {
+    // Notifications can synchronously cancel, pause, or restart a run.
+    if (snapshot.status !== 'running' || timer !== undefined) return
     const expectedGeneration = generation
     timer = setTimeout(() => {
       if (expectedGeneration !== generation || snapshot.status !== 'running') return
+      timer = undefined
       const result = snapshot.result
       if (!result) return
       const nextVisited = result.visitedOrder[snapshot.visited.length]

@@ -1,11 +1,23 @@
 # AlphaDev Academy · Pathfinding Algorithm Lab
 
-M3 connects the interactive grid to animated A* and Dijkstra searches. React + TypeScript + Vite, with plain CSS and no UI framework. Node.js 22.12+ (or 20.19+) and npm are required.
+An interactive educational demo showing how A* and Dijkstra explore a maze and find a shortest path. Built for AlphaDev Academy with React, TypeScript, Vite, and plain CSS. Branding uses text; no logo artwork is invented.
+
+## Features
+
+- A responsive 15×11 grid with mouse, touch, pen, and keyboard editing.
+- Movable start/destination nodes, protected from wall overlap.
+- Pure, deterministic A* (Manhattan heuristic) and Dijkstra engines with unit-cost, four-directional movement.
+- Cyan search exploration, an amber shortest path, Pause/Resume, and three playback speeds.
+- Independent Reset visualization and Reset grid actions; grid/algorithm edits cancel playback.
+- Live visited count, shortest-path movement count/cost, and reachable/unreachable status.
+- Visible keyboard focus, labeled controls and cells, polite status updates, and reduced-motion support.
 
 ## Run locally
 
+Use Node.js 22.12+ (or 20.19+) and its bundled npm. Verification during development used Node.js 24.14.1 with bundled npm 11.11.0. A modern browser is required.
+
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -19,6 +31,14 @@ npm run build
 ```
 
 `npm run test:watch` starts Vitest watch mode. The build output is in `dist/`.
+
+To preview the production build locally after `npm run build`:
+
+```sh
+npm exec -- vite preview --host 127.0.0.1
+```
+
+Open the preview URL printed by Vite (normally http://127.0.0.1:4173). Preview is a local review server, not a deployment.
 
 ## Grid editing
 
@@ -35,15 +55,17 @@ npm run build
 - `src/grid/model.ts`: pure grid types, immutable reducer, and keyboard navigation helpers.
 - `src/grid/model.test.ts`: invariant and navigation tests, run by Vitest in Node.
 - `src/components/Grid.tsx`: pointer editing, keyboard navigation, and accessible grid markup.
-- `src/components/ControlPanel.tsx`: editor tools, algorithm selection, and playback placeholders.
-- `src/components/Metrics.tsx`: metrics placeholders.
+- `src/components/ControlPanel.tsx`: editor tools, algorithm selection, and playback controls.
+- `src/components/Metrics.tsx`: actual playback metrics and status.
+- `src/algorithms/`: shared result/input types, pure algorithms, and engine tests.
+- `src/playback/`: timer lifecycle, cancellation, speeds, and fake-timer tests.
 - `src/components/Icon.tsx`: generic inline UI icons (not brand artwork).
 - `src/App.tsx`: layout and local React state composition.
 - `src/styles.css`: responsive AlphaDev brand theme and reduced-motion support.
 
-## Original M1 boundaries
+## Scope and limitations
 
-M1 provided grid editing and placeholder playback controls. M3 now enables Run, Pause/Resume, and Reset visualization; Step is removed. No backend, persistence, authentication, database, deployment, external fonts, or invented brand logo is included. Reloading the page resets the workspace. Fast pointer strokes paint sampled cells and do not interpolate a continuous line between samples.
+The grid size is fixed; there are no diagonal moves, weighted terrain, maze generation, or Step controls. No backend, persistence, authentication, database, external fonts, or tracking is included. Reloading resets the workspace. Fast pointer strokes paint sampled cells and do not interpolate between samples. Timer delays are approximate, particularly in background tabs. On narrow screens, grid cells are small; keyboard editing or browser zoom can help. Full screen-reader, assistive-device, and cross-browser certification has not been performed.
 
 ## M2 algorithm engine
 
@@ -64,13 +86,13 @@ const result = astar(createGrid()) // or dijkstra(createGrid())
 - `visitedOrder` records settled/expanded nodes exactly once, including the goal. The search stops when the goal is settled, before processing its outgoing edges. Unreachable nodes are never included.
 - Successful paths contain both endpoints; `pathLength` counts edges. Unreachable results contain an empty path, `null` length, and `found: false`. Valid identical endpoints produce `[start]`, length 0, and `visitedOrder: [start]`.
 - Invalid inputs throw `RangeError` before search: missing/malformed grid or wall collection, noninteger/nonfinite/out-of-range indices (including walls), or walls covering either endpoint. Validation takes precedence over identical endpoints. Supported wall collections expose `has` and an iterator, following `ReadonlySet` conventions; adversarial custom iterators/getters are outside the contract.
-- Each call copies walls and owns all working state and result arrays. Inputs are never mutated. Callers for M3 should handle validation errors separately from valid unreachable results.
+- Each call copies walls and owns all working state and result arrays. Inputs are never mutated. The UI handles validation errors separately from valid unreachable results.
 
 [Engine tests](./src/algorithms/search.test.ts) cover contract semantics, boundaries, deterministic ties, immutability, invalid inputs, and comparison of both algorithms with an independent BFS oracle on 48 seeded obstacle grids. Run `npm run test -- --run` to include the original M1 tests.
 
 The approved M1 source was checkpointed locally in Git before adding M2. M2 preserved the UI and package configuration.
 
-## M3 working demo
+## Using the demo
 
 1. Run `npm run dev` and open the printed local URL.
 2. Draw walls or move the endpoints; choose A* Search or Dijkstra’s Algorithm.
@@ -81,6 +103,18 @@ The approved M1 source was checkpointed locally in Git before adding M2. M2 pres
 
 Grid edits and algorithm changes cancel running or paused playback immediately, clearing previous results. Visited count tracks revealed expansions, including endpoints; path length and cost appear on successful completion and count movements. A blocked route ends with **No path**, an empty amber path, and unavailable path length/cost. Validation failures show a readable error.
 
-[Playback controller](./src/playback/controller.ts) owns one timer with cancellation tokens; algorithms remain independent of animation. [Five focused tests](./src/playback/controller.test.ts) cover completion, cancellation/restart, pause/resume, speed/unreachable results, and reduced motion. No packages or animation libraries were added.
+[Playback controller](./src/playback/controller.ts) owns one timer with cancellation tokens; algorithms remain independent of animation. [Focused tests](./src/playback/controller.test.ts) cover completion, cancellation/restart, pause/resume, speed/unreachable results, reduced motion, and cancellation/restart during subscriber notifications. No packages or animation libraries were added.
 
 With `prefers-reduced-motion: reduce`, Run shows the final result immediately without timers or cell animations. Enabling that preference during playback also completes the visualization immediately. Timing is approximate and may slow in background tabs. State remains local and resets on reload. Step is outside M3 scope.
+
+## Review and publication boundaries
+
+The engine tests compare both algorithms with an independent breadth-first oracle on 48 identical seeded mazes. Results must agree on shortest-path length (or both report unreachable); their expansion orders and equally short routes may differ. Other tests cover index boundaries, walls, path adjacency, deterministic ties, and input immutability. Playback uses fake timers to check cancellation, resume, and completion without real-time sleeps.
+
+GitHub publishing and hosting are separate owner-run steps and have not been executed. Before publishing, review the staged diff and tracked-file list. Environment files, private keys, logs, dependencies, build output, npm caches, and local QA captures are excluded by [.gitignore](./.gitignore); ignored files already tracked by Git still require explicit removal. A filename and common-secret-pattern review is not a full security audit. Do not put credentials in client-side code or `VITE_` environment variables, since client builds expose those values.
+
+For later static hosting, publish only the generated `dist/` contents. The default Vite base assumes hosting at `/`; a GitHub Pages project subdirectory needs a matching build base, for example `npm run build -- --base=/REPOSITORY/`. No host integration or deployed URL has been verified. A distribution license has not yet been selected.
+
+## AI-assisted development
+
+OpenAI Codex assisted with scaffolding, UI implementation, algorithms, playback, tests, documentation, and review fixes. AlphaDev Academy supplied the milestone requirements and brand direction. Automated checks and a limited browser smoke review provide evidence for the cases checked; they are not a substitute for broader human usability and accessibility review. Development proceeded through M1 (grid foundation), M2 (pure engines), M3 (playback), and BUILD-001/M4 (final review). Local Git checkpoints preserve the earlier implementations.

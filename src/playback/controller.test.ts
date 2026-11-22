@@ -69,4 +69,39 @@ describe('playback', () => {
     expect(player.getSnapshot()).toMatchObject({ status: 'completed', visited: result.visitedOrder, path: result.shortestPath })
     expect(vi.getTimerCount()).toBe(0)
   })
+
+  it('does not schedule a timer after a subscriber cancels start or resume', () => {
+    for (const resume of [false, true]) {
+      const player = createPlaybackController()
+      if (resume) {
+        player.start(result)
+        player.pause()
+      }
+      const unsubscribe = player.subscribe(() => {
+        if (player.getSnapshot().status === 'running') player.cancel()
+      })
+      if (resume) player.resume()
+      else player.start(result)
+      expect(player.getSnapshot().status).toBe('idle')
+      expect(vi.getTimerCount()).toBe(0)
+      unsubscribe()
+    }
+  })
+
+  it('retains only one timer if a subscriber restarts during notification', () => {
+    const player = createPlaybackController()
+    let restarted = false
+    const unsubscribe = player.subscribe(() => {
+      if (!restarted && player.getSnapshot().status === 'running') {
+        restarted = true
+        player.start({ visitedOrder: [9], shortestPath: [9], pathLength: 0, found: true })
+      }
+    })
+    player.start(result)
+    expect(vi.getTimerCount()).toBe(1)
+    vi.runAllTimers()
+    expect(player.getSnapshot()).toMatchObject({ status: 'completed', visited: [9], path: [9] })
+    expect(vi.getTimerCount()).toBe(0)
+    unsubscribe()
+  })
 })
