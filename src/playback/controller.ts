@@ -1,21 +1,9 @@
-import type { PathfindingResult } from '../algorithms'
+import type { PathfindingResult } from '../algorithms/types'
+import { SPEED_DELAY } from './constants'
+import type { PlaybackSnapshot, Speed } from './types'
 
-export type Speed = 'slow' | 'normal' | 'fast'
-export type PlaybackStatus = 'idle' | 'running' | 'paused' | 'completed' | 'unreachable' | 'error'
-export interface PlaybackSnapshot {
-  status: PlaybackStatus
-  visited: readonly number[]
-  path: readonly number[]
-  result: PathfindingResult | null
-  error: string | null
-  speed: Speed
-}
-
-export const SPEED_DELAY: Record<Speed, number> = { slow: 75, normal: 25, fast: 6 }
-export const STATUS_LABEL: Record<PlaybackStatus, string> = {
-  idle: 'Ready', running: 'Running', paused: 'Paused', completed: 'Path found',
-  unreachable: 'No path', error: 'Invalid grid',
-}
+export { SPEED_DELAY, STATUS_LABEL } from './constants'
+export type { PlaybackSnapshot, PlaybackStatus, Speed } from './types'
 
 /** Timer-only playback; algorithm computation and React stay outside this module. */
 export function createPlaybackController() {

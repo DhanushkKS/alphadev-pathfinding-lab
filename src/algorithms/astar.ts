@@ -1,4 +1,4 @@
-import { COLUMNS } from '../grid/model'
+import { COLUMNS } from '../grid/constants'
 import { search } from './search'
 import type { PathfindingInput, PathfindingResult } from './types'
 

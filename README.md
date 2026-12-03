@@ -52,16 +52,18 @@ Open the preview URL printed by Vite (normally http://127.0.0.1:4173). Preview i
 
 ## Structure
 
-- `src/grid/model.ts`: pure grid types, immutable reducer, and keyboard navigation helpers.
-- `src/grid/model.test.ts`: invariant and navigation tests, run by Vitest in Node.
-- `src/components/Grid.tsx`: pointer editing, keyboard navigation, and accessible grid markup.
-- `src/components/ControlPanel.tsx`: editor tools, algorithm selection, and playback controls.
-- `src/components/Metrics.tsx`: actual playback metrics and status.
-- `src/algorithms/`: shared result/input types, pure algorithms, and engine tests.
-- `src/playback/`: timer lifecycle, cancellation, speeds, and fake-timer tests.
-- `src/components/Icon.tsx`: generic inline UI icons (not brand artwork).
-- `src/App.tsx`: layout and local React state composition.
-- `src/styles.css`: responsive AlphaDev brand theme and reduced-motion support.
+- [src/algorithms/](./src/algorithms/): pure A* and Dijkstra search, domain input/result types, and existing engine tests. The deterministic linear frontier implementation remains unchanged.
+- [src/grid/](./src/grid/): grid types, dimensions/defaults, immutable model, keyboard navigation, and the pointer/keyboard interaction hook. Existing model exports remain available to callers and tests.
+- [src/playback/](./src/playback/): framework-independent timer controller, readonly snapshot types, speed/status constants, and existing fake-timer tests. Cancellation and scheduling logic remain unchanged.
+- [src/hooks/](./src/hooks/): local lab state/actions and React playback subscriptions, reduced-motion handling, and cleanup.
+- [src/components/](./src/components/): one component per file. ControlPanel composes GridTools and PlaybackControls; Playground composes the accessible Grid and memoized GridCell presentation. Metrics and Icon retain their focused roles.
+- [src/App.tsx](./src/App.tsx): page layout, branding, and composition.
+- [src/styles.css](./src/styles.css): responsive brand theme, shared palette tokens, and reduced-motion rules. Grid column count comes from the TypeScript grid constants through a CSS custom property.
+- [src/main.tsx](./src/main.tsx): React entry point and stylesheet import.
+
+Grid cells receive primitive visual/focus props and share delegated event handlers on the grid. Memoization lets unchanged cells skip rendering during playback; visited/path lookups are cached independently when their arrays change. These are implementation optimizations, with no benchmarked speedup claimed. State stays local; no new dependencies or global store were introduced.
+
+The Clean Code refactoring milestone preserves the existing test files without adding or running tests. Verification for this milestone is limited to TypeScript, lint, and a production build; interaction, visual, and accessibility regression checks remain unverified.
 
 ## Scope and limitations
 

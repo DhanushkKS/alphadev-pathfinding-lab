@@ -1,4 +1,4 @@
-import { CELL_COUNT, COLUMNS, ROWS } from '../grid/model'
+import { CELL_COUNT, COLUMNS, ROWS } from '../grid/constants'
 import type { PathfindingInput, PathfindingResult } from './types'
 
 type Heuristic = (cell: number, destination: number) => number

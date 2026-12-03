@@ -1,21 +1,12 @@
-export const COLUMNS = 15
-export const ROWS = 11
-export const CELL_COUNT = COLUMNS * ROWS
+import { CELL_COUNT, COLUMNS, INITIAL_END, INITIAL_START, ROWS } from './constants'
+import type { CellKind, GridAction, GridState } from './types'
 
-export type Tool = 'wall' | 'erase' | 'start' | 'end'
-export type CellKind = 'empty' | 'wall' | 'start' | 'end'
-export interface GridState {
-  readonly walls: ReadonlySet<number>
-  readonly start: number
-  readonly end: number
-}
-export type GridAction =
-  | { type: 'edit'; cell: number; tool: Tool }
-  | { type: 'clear-walls' }
-  | { type: 'reset' }
+// Preserve the model's public API for existing consumers and tests.
+export { CELL_COUNT, COLUMNS, ROWS } from './constants'
+export type { CellKind, GridAction, GridState, Tool } from './types'
 
 export function createGrid(): GridState {
-  return { walls: new Set<number>(), start: 5 * COLUMNS + 3, end: 5 * COLUMNS + 11 }
+  return { walls: new Set<number>(), start: INITIAL_START, end: INITIAL_END }
 }
 
 export function cellKind(state: GridState, cell: number): CellKind {
