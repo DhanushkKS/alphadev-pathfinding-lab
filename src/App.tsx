@@ -28,7 +28,7 @@ export default function App() {
             <p className="intro-description">Build a world of possibilities. Discover how algorithms find their way.</p>
           </div>
           <div className="milestone">
-            <span className="milestone-number">M3</span>
+            <span className="milestone-number">LAB</span>
             <span>ALGORITHMS IN MOTION<strong>Explore the search</strong></span>
           </div> 
         </div>
@@ -57,7 +57,7 @@ export default function App() {
         </div>
         <footer className="site-footer">
           <span>AlphaDev Academy <span className="footer-slash">/</span> Learn by building.</span>
-          <span>PATHFINDING LAB <span className="footer-dot">·</span> PLAYBACK v0.3</span>
+          <span>PATHFINDING LAB <span className="footer-dot">·</span> INTERACTIVE LEARNING</span>
         </footer>
       </main>
     </div>

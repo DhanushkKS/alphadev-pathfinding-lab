@@ -39,7 +39,9 @@ export function Playground({ grid, tool, editGrid, playback }: PlaygroundProps) 
       </div>
       <div className="grid-surround">
         <div className="grid-axis"><span>01</span><span>{COLUMNS}</span></div>
-        <Grid state={grid} tool={tool} dispatch={editGrid} visited={playback.visited} path={playback.path} />
+        <div className="grid-stage">
+          <Grid state={grid} tool={tool} dispatch={editGrid} visited={playback.visited} path={playback.path} />
+        </div>
         <div className="canvas-coordinates">
           <span>{CELL_COUNT} cells · orthogonal grid</span><span>{grid.walls.size} walls placed</span>
         </div>

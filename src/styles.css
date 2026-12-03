@@ -1118,3 +1118,184 @@ kbd {
 @media (prefers-reduced-motion: reduce) {
   .cell-visited, .cell-path { animation: none; }
 }
+
+/* Smaller/zoomed viewports retain document flow; desktop space is shared by
+   the canvas, metrics, and help instead of being determined by grid width. */
+@media (min-width:1101px) and (min-height:720px) {
+  .app-shell {
+    height:100dvh;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr)
+  }
+  .header-inner {
+    min-height:64px
+  }
+  .main-content {
+    width:100%;
+    min-width:0;
+    min-height:0;
+    margin:0 auto;
+    padding-top:12px;
+    display:grid;
+    grid-template-rows:auto minmax(440px,1fr) auto;
+    gap:12px
+  }
+  .intro {
+    margin-bottom:0
+  }
+  .intro-eyebrow {
+    margin-bottom:6px
+  }
+  .intro-description {
+    margin-top:6px
+  }
+  .workspace {
+    min-width:0;
+    min-height:0;
+    align-items:stretch
+  }
+  .control-panel {
+    min-width:0;
+    min-height:0;
+    overflow:auto;
+    padding:16px
+  }
+  .panel-heading {
+    margin-bottom:16px
+  }
+  .control-section+.control-section {
+    margin-top:16px;
+    padding-top:16px
+  }
+  .control-section h2 {
+    margin-bottom:12px
+  }
+  .canvas-column {
+    min-height:0;
+    display:grid;
+    grid-template-rows:minmax(320px,1fr) auto auto;
+    gap:8px
+  }
+  .canvas-panel {
+    min-width:0;
+    min-height:0;
+    overflow:visible;
+    display:grid;
+    grid-template-rows:auto auto minmax(0,1fr) auto
+  }
+  .canvas-header {
+    padding:12px 22px
+  }
+  .canvas-hint {
+    min-height:0;
+    padding-top:8px
+  }
+  .grid-surround {
+    min-width:0;
+    min-height:0;
+    padding:8px 24px;
+    display:grid;
+    grid-template-rows:auto minmax(0,1fr) auto
+  }
+  .grid-stage {
+    min-width:0;
+    min-height:0;
+    container-type:size;
+    display:flex;
+    align-items:center;
+    justify-content:center
+  }
+  .grid-board {
+    /* Frame = 2 × (5px padding + 1px border). Account for both axes' gaps
+       when converting the available height into a width for square cells. */
+    --grid-gap:3px;
+    --grid-frame:12px;
+    --grid-offset:calc(var(--grid-frame) - var(--grid-gap));
+    flex:none;
+    width:min(100cqw,calc((100cqh - var(--grid-offset)) * var(--grid-columns) / var(--grid-rows) + var(--grid-offset)));
+    gap:var(--grid-gap)
+  }
+  .grid-row {
+    gap:var(--grid-gap)
+  }
+  .legend {
+    padding:10px 22px
+  }
+  .metrics,.keyboard-help {
+    margin-top:0
+  }
+  .metric {
+    padding:12px 14px;
+    overflow:visible
+  }
+  .metric p {
+    margin:8px 0 4px
+  }
+  .site-footer {
+    margin-top:0;
+    padding:12px 0
+  }
+}
+
+@media (min-width:1101px) and (min-height:720px) and (max-height:900px) {
+  .control-panel {
+    padding:12px
+  }
+  .panel-heading {
+    margin-bottom:10px
+  }
+  .control-section+.control-section {
+    margin-top:8px;
+    padding-top:8px
+  }
+  .control-section h2 {
+    margin-bottom:8px
+  }
+  .control-panel select {
+    padding:8px
+  }
+  .algorithm-description {
+    margin:7px 0
+  }
+  .tool-list {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px
+  }
+  .tool-button {
+    padding:6px;
+    gap:7px
+  }
+  .tool-icon {
+    width:24px;
+    height:24px;
+    flex-shrink:0
+  }
+  .selection-dot {
+    flex-shrink:0
+  }
+  .clear-button {
+    margin-top:4px
+  }
+  .playback-section {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px
+  }
+  .playback-section .section-title,.playback-section .run-button,
+  .playback-section .transport,.playback-section .fine-print {
+    grid-column:1/-1
+  }
+  .playback-section .speed-label {
+    align-self:center;
+    margin-bottom:0
+  }
+  .playback-section .speed-select,.playback-section h2 {
+    margin-bottom:0
+  }
+  .playback-section .transport,.playback-section .fine-print {
+    margin-top:0
+  }
+  .sidebar-note {
+    display:none
+  }
+}

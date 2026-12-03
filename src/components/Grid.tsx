@@ -6,7 +6,10 @@ import type { CellVisual, GridAction, GridState, Tool } from '../grid/types'
 import { useGridInteraction } from '../grid/useGridInteraction'
 import { GridCell } from './GridCell'
 
-const GRID_STYLE: CSSProperties & { '--grid-columns': number } = { '--grid-columns': COLUMNS }
+const GRID_STYLE: CSSProperties & { '--grid-columns': number; '--grid-rows': number } = {
+  '--grid-columns': COLUMNS,
+  '--grid-rows': ROWS,
+}
 
 interface GridProps {
   state: GridState
